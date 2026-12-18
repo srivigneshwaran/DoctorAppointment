@@ -80,6 +80,15 @@ WSGI_APPLICATION = 'doctorAppointment.wsgi.application'
 # Can be configured for MySQL via environment variables; defaults to SQLite for immediate local usability.
 DB_ENGINE = os.environ.get('DB_ENGINE', 'sqlite')
 if DB_ENGINE == 'mysql' or os.environ.get('DB_NAME'):
+    mysql_options = {
+        'charset': 'utf8mb4',
+        'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+    }
+    if os.environ.get('DB_SSL', 'False') == 'True':
+        import ssl
+        ca_file = os.environ.get('DB_SSL_CA')
+        mysql_options['ssl'] = ssl.create_default_context(cafile=ca_file) if ca_file else ssl.create_default_context()
+
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -88,10 +97,7 @@ if DB_ENGINE == 'mysql' or os.environ.get('DB_NAME'):
             'PASSWORD': os.environ.get('DB_PASSWORD', ''),
             'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
             'PORT': os.environ.get('DB_PORT', '3306'),
-            'OPTIONS': {
-                'charset': 'utf8mb4',
-                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-            }
+            'OPTIONS': mysql_options,
         }
     }
 else:
