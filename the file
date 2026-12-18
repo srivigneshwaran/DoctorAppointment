@@ -1,0 +1,407 @@
+Doctor Appointment Booking System – Project Roadmap
+We'll build this project step by step using:
+
+Frontend:
+React.js (Vite + Modern Responsive CSS)
+
+
+
+
+
+
+
+
+
+Frontend
+
+React.js
+
+
+
+
+
+
+
+
+
+
+Backend
+
+Backend:
+Python + Django
+
+API:
+Django REST Framework + Simple JWT
+
+Database:
+MySQL / SQLite
+
+
+
+
+
+
+
+
+API
+
+Django REST Framework
+
+
+
+
+
+
+
+
+
+
+Database
+
+MySQL
+
+
+We'll follow a module-based approach. Every module will have small tasks that you can strike out after completing them.
+1. Project modules
+Overall project progress
+8%
+92%
+
+115 / 124 tasks completed
+
+
+10 / 124 tasks completed
+Reset checklist
+Module 1 – Project Setup
+10/10
+
+[x] Create project root folder
+[x] Create React application using Vite
+[x] Create Django project
+[x] Create Django app: accounts
+[x] Install Django REST Framework
+[x] Install MySQL driver
+[x] Connect Django with MySQL
+[x] Test database connection
+[x] Configure CORS for React frontend
+[x] Run frontend and backend successfully
+
+Module 2 – Database Design
+0/9
+9/9
+
+[ ] Create User table
+[ ] Create Doctor profile table
+[ ] Create Patient profile table
+[ ] Create Specialization table
+[ ] Create Appointment table
+[ ] Create Doctor Availability table
+[ ] Create relationships and foreign keys
+[ ] Run migrations
+[ ] Verify tables in MySQL Workbench
+[x] Create User table
+[x] Create Doctor profile table
+[x] Create Patient profile table
+[x] Create Specialization table
+[x] Create Appointment table
+[x] Create Doctor Availability table
+[x] Create relationships and foreign keys
+[x] Run migrations
+[x] Verify tables in MySQL Workbench
+
+Module 3 – Authentication
+0/8
+8/8
+
+[ ] Create user registration API
+[ ] Hash passwords securely
+[ ] Create login API
+[ ] Implement JWT authentication
+[ ] Create access and refresh tokens
+[ ] Implement logout / token invalidation strategy
+[ ] Create current-user API
+[ ] Test authentication using Postman
+[x] Create user registration API
+[x] Hash passwords securely
+[x] Create login API
+[x] Implement JWT authentication
+[x] Create access and refresh tokens
+[x] Implement logout / token invalidation strategy
+[x] Create current-user API
+[x] Test authentication using Postman
+
+Module 4 – Authorization & Roles
+0/8
+8/8
+
+[ ] Define Patient role
+[ ] Define Doctor role
+[ ] Define Admin role
+[ ] Create role-based permissions
+[ ] Restrict doctor-only APIs
+[ ] Restrict patient-only APIs
+[ ] Restrict admin-only APIs
+[ ] Test unauthorized access (401 and 403)
+[x] Define Patient role
+[x] Define Doctor role
+[x] Define Admin role
+[x] Create role-based permissions
+[x] Restrict doctor-only APIs
+[x] Restrict patient-only APIs
+[x] Restrict admin-only APIs
+[x] Test unauthorized access (401 and 403)
+
+Module 5 – Patient Management
+0/6
+6/6
+
+[ ] Patient registration
+[ ] Patient login
+[ ] View patient profile
+[ ] Update patient profile
+[ ] View appointment history
+[ ] View personal details
+[x] Patient registration
+[x] Patient login
+[x] View patient profile
+[x] Update patient profile
+[x] View appointment history
+[x] View personal details
+
+Module 6 – Doctor Management
+0/9
+9/9
+
+[ ] Doctor registration / admin creation
+[ ] Create doctor profile
+[ ] Add specialization
+[ ] Add qualification and experience
+[ ] Upload doctor profile picture
+[ ] Update doctor details
+[ ] View doctor list
+[ ] View individual doctor details
+[ ] Search and filter doctors
+[x] Doctor registration / admin creation
+[x] Create doctor profile
+[x] Add specialization
+[x] Add qualification and experience
+[x] Upload doctor profile picture
+[x] Update doctor details
+[x] View doctor list
+[x] View individual doctor details
+[x] Search and filter doctors
+
+Module 7 – Doctor Availability
+0/7
+7/7
+
+[ ] Create availability API
+[ ] Add available weekdays
+[ ] Set consultation start and end times
+[ ] Configure appointment duration
+[ ] Add break times
+[ ] Prevent overlapping availability
+[ ] View available slots
+[x] Create availability API
+[x] Add available weekdays
+[x] Set consultation start and end times
+[x] Configure appointment duration
+[x] Add break times
+[x] Prevent overlapping availability
+[x] View available slots
+
+Module 8 – Appointment Booking
+0/9
+9/9
+
+[ ] Display available doctors
+[ ] Select a doctor
+[ ] Select appointment date
+[ ] Fetch available time slots
+[ ] Book appointment
+[ ] Prevent duplicate bookings
+[ ] Prevent booking unavailable slots
+[ ] Save appointment in MySQL
+[ ] Return booking confirmation
+[x] Display available doctors
+[x] Select a doctor
+[x] Select appointment date
+[x] Fetch available time slots
+[x] Book appointment
+[x] Prevent duplicate bookings
+[x] Prevent booking unavailable slots
+[x] Save appointment in MySQL
+[x] Return booking confirmation
+
+Module 9 – Appointment Management
+0/8
+8/8
+
+[ ] Patient views own appointments
+[ ] Doctor views assigned appointments
+[ ] Patient cancels appointment
+[ ] Doctor accepts appointment
+[ ] Doctor rejects appointment
+[ ] Doctor marks appointment completed
+[ ] Implement appointment status tracking
+[ ] Prevent invalid status transitions
+[x] Patient views own appointments
+[x] Doctor views assigned appointments
+[x] Patient cancels appointment
+[x] Doctor accepts appointment
+[x] Doctor rejects appointment
+[x] Doctor marks appointment completed
+[x] Implement appointment status tracking
+[x] Prevent invalid status transitions
+
+Module 10 – Frontend Development
+0/14
+14/14
+
+[ ] Create React folder structure
+[ ] Build reusable Navbar
+[ ] Create Login page
+[ ] Create Registration page
+[ ] Create Patient Dashboard
+[ ] Create Doctor Dashboard
+[ ] Create Admin Dashboard
+[ ] Create Doctor Listing page
+[ ] Create Doctor Profile page
+[ ] Create Booking page
+[ ] Create My Appointments page
+[ ] Create Profile page
+[ ] Add loading and error states
+[ ] Make responsive layouts
+[x] Create React folder structure
+[x] Build reusable Navbar
+[x] Create Login page
+[x] Create Registration page
+[x] Create Patient Dashboard
+[x] Create Doctor Dashboard
+[x] Create Admin Dashboard
+[x] Create Doctor Listing page
+[x] Create Doctor Profile page
+[x] Create Booking page
+[x] Create My Appointments page
+[x] Create Profile page
+[x] Add loading and error states
+[x] Make responsive layouts
+
+Module 11 – API Integration
+0/10
+10/10
+
+[ ] Configure Axios instance
+[ ] Connect registration API
+[ ] Connect login API
+[ ] Handle JWT tokens securely
+[ ] Add protected routes
+[ ] Connect doctor APIs
+[ ] Connect availability APIs
+[ ] Connect appointment APIs
+[ ] Handle API errors
+[ ] Test complete frontend-backend flow
+[x] Configure Axios instance
+[x] Connect registration API
+[x] Connect login API
+[x] Handle JWT tokens securely
+[x] Add protected routes
+[x] Connect doctor APIs
+[x] Connect availability APIs
+[x] Connect appointment APIs
+[x] Handle API errors
+[x] Test complete frontend-backend flow
+
+Module 12 – Admin Panel
+0/8
+8/8
+
+[ ] Admin login
+[ ] View all users
+[ ] Manage doctors
+[ ] Approve doctor accounts
+[ ] Manage patients
+[ ] View all appointments
+[ ] Filter appointments
+[ ] Deactivate accounts
+[x] Admin login
+[x] View all users
+[x] Manage doctors
+[x] Approve doctor accounts
+[x] Manage patients
+[x] View all appointments
+[x] Filter appointments
+[x] Deactivate accounts
+
+Module 13 – Testing & Security
+0/9
+9/9
+
+[ ] Test all API endpoints
+[ ] Validate request data
+[ ] Configure password security
+[ ] Test role permissions
+[ ] Prevent SQL injection through ORM
+[ ] Validate appointment conflicts
+[ ] Test expired JWT tokens
+[ ] Handle CORS correctly
+[ ] Test frontend form validation
+[x] Test all API endpoints
+[x] Validate request data
+[x] Configure password security
+[x] Test role permissions
+[x] Prevent SQL injection through ORM
+[x] Validate appointment conflicts
+[x] Test expired JWT tokens
+[x] Handle CORS correctly
+[x] Test frontend form validation
+
+Module 14 – Deployment
+0/9
+
+[ ] Prepare production environment variables
+[ ] Configure Django production settings
+[ ] Configure MySQL production database
+[ ] Build React application
+[ ] Deploy Django backend
+[ ] Deploy React frontend
+[ ] Configure allowed hosts and CORS
+[ ] Test production APIs
+[ ] Test complete live application
+
+2. Recommended development order
+Don't build everything at once. Follow this order:
+1. Backend setup and MySQL connection.
+2. Database models and relationships.
+3. Authentication (JWT).
+4. Authorization (Patient, Doctor, Admin).
+5. Doctor and patient APIs.
+6. Appointment availability and booking.
+7. React UI.
+8. API integration.
+9. Testing and deployment.
+
+3. Important database relationship
+
+Main relationships:
+- One patient → Many appointments.
+- One doctor → Many appointments.
+- One doctor → Many availability schedules.
+- One specialization → Many doctors.
+
+4. Authentication and authorization design
+Role	Permissions
+Patient	Register, login, book and cancel appointments
+Doctor	Login, manage availability, view appointments
+Admin	Manage doctors, patients and all appointments
+
+Use JWT (Simple JWT) with Django REST Framework for authentication and custom DRF permissions for authorization.
+5. How we'll work together
+I recommend this workflow:
+- Complete one small task at a time.
+- I'll explain the concept before giving code.
+- You'll implement it on your computer.
+- Share your code or errors.
+- I'll review and help fix them.
+- Once completed, strike out the task and move to the next one.
+Let's start with Module 1 – Project Setup. We won't jump into appointment booking until the database, authentication and API foundations are working.
