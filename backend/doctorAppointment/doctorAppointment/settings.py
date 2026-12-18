@@ -79,7 +79,9 @@ WSGI_APPLICATION = 'doctorAppointment.wsgi.application'
 # Database configuration
 # Can be configured for MySQL via environment variables; defaults to SQLite for immediate local usability.
 DB_ENGINE = os.environ.get('DB_ENGINE', 'sqlite')
-if DB_ENGINE == 'mysql' or os.environ.get('DB_NAME'):
+DB_HOST = os.environ.get('DB_HOST', '127.0.0.1')
+if DB_ENGINE in ('mysql', 'tidb') or os.environ.get('DB_NAME'):
+    is_tidb = DB_ENGINE == 'tidb' or 'tidbcloud.com' in DB_HOST
     mysql_options = {
         'charset': 'utf8mb4',
         'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
@@ -91,11 +93,11 @@ if DB_ENGINE == 'mysql' or os.environ.get('DB_NAME'):
 
     DATABASES = {
         'default': {
-            'ENGINE': 'django.db.backends.mysql',
+            'ENGINE': 'django_tidb' if is_tidb else 'django.db.backends.mysql',
             'NAME': os.environ.get('DB_NAME', 'doctor_appointment_db'),
             'USER': os.environ.get('DB_USER', 'root'),
             'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-            'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
+            'HOST': DB_HOST,
             'PORT': os.environ.get('DB_PORT', '3306'),
             'OPTIONS': mysql_options,
         }
