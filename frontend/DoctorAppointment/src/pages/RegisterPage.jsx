@@ -29,9 +29,10 @@ export default function RegisterPage() {
   useEffect(() => {
     api.get('/doctors/specializations/')
       .then((res) => {
-        setSpecializations(res.data);
-        if (res.data.length > 0) {
-          setFormData((prev) => ({ ...prev, specialization_id: res.data[0].id }));
+        const list = Array.isArray(res.data) ? res.data : (res.data?.results || []);
+        setSpecializations(list);
+        if (list.length > 0) {
+          setFormData((prev) => ({ ...prev, specialization_id: list[0].id }));
         }
       })
       .catch((err) => console.error("Error loading specializations", err));
@@ -54,11 +55,21 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const payload = {
-        ...formData,
+        username: formData.username,
+        email: formData.email,
+        first_name: formData.first_name,
+        last_name: formData.last_name,
+        phone: formData.phone,
+        password: formData.password,
+        confirm_password: formData.confirm_password,
         role,
-        experience_years: Number(formData.experience_years),
-        consultation_fee: Number(formData.consultation_fee),
       };
+      if (role === 'doctor') {
+        payload.specialization_id = formData.specialization_id ? Number(formData.specialization_id) : null;
+        payload.qualification = formData.qualification;
+        payload.experience_years = Number(formData.experience_years) || 1;
+        payload.consultation_fee = Number(formData.consultation_fee) || 50.00;
+      }
       const user = await register(payload);
       if (user.role === 'doctor') {
         navigate('/doctor/dashboard');

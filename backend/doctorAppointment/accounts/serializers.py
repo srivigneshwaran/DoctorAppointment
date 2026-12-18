@@ -73,6 +73,16 @@ class RegisterSerializer(serializers.ModelSerializer):
             'qualification', 'experience_years', 'consultation_fee'
         ]
 
+    def to_internal_value(self, data):
+        mutable = data.copy() if hasattr(data, 'copy') else dict(data)
+        if mutable.get('specialization_id') == '':
+            mutable['specialization_id'] = None
+        if mutable.get('experience_years') == '':
+            mutable.pop('experience_years', None)
+        if mutable.get('consultation_fee') == '':
+            mutable.pop('consultation_fee', None)
+        return super().to_internal_value(mutable)
+
     def validate(self, attrs):
         if attrs.get('password') != attrs.get('confirm_password'):
             raise serializers.ValidationError({"password": "Passwords do not match."})

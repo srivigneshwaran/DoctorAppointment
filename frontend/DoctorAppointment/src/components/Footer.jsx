@@ -10,7 +10,7 @@ export default function Footer() {
             <div className="brand-icon">
               <Stethoscope size={22} />
             </div>
-            <span className="brand-name" style={{ color: '#fff' }}>Medi<span style={{ color: '#38bdf8' }}>Care</span></span>
+            <span className="brand-name" style={{ color: '#fff' }}>Medi<span style={{ color: '#f472b6' }}>Care</span></span>
           </div>
           <p className="footer-text">
             Connecting patients with certified medical specialists effortlessly. Book appointments, manage health schedules, and receive compassionate care.

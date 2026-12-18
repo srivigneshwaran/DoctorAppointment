@@ -3,30 +3,19 @@
    ============================================================ */
 
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-  --primary: #0284c7;
-  --primary-hover: #0369a1;
-  --primary-light: #e0f2fe;
-  --secondary: #0d9488;
-  --secondary-light: #ccfbf1;
-  --accent: #6366f1;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
-  --bg-page: #f8fafc;
+  --primary: #db2777;
+  --primary-hover: #be185d;
+  --primary-light: #fce7f3;
+  --secondary: #e11d48;
+  --secondary-light: #ffe4e6;
+  --accent: #ec4899;
+  --text-main: #1f1224;
+  --text-muted: #6b5868;
+  --text-light: #9e8a9a;
+  --bg-page: #fff8fb;
   --bg-card: #ffffff;
-  --border: #e2e8f0;
-  --border-focus: #38bdf8;
+  --border: #f2dfe8;
+  --border-focus: #f472b6;
   
   --success: #16a34a;
   --success-bg: #dcfce7;
@@ -34,12 +23,9 @@
   --warning-bg: #fef3c7;
   --danger: #dc2626;
   --danger-bg: #fee2e2;
-  --info: #0284c7;
-  --info-bg: #e0f2fe;
+  --info: #db2777;
+  --info-bg: #fce7f3;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -51,13 +37,6 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -70,57 +49,89 @@ body {
   color: var(--text-main);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 #root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
 .app-layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
 .main-content {
   flex: 1;
   width: 100%;
+  position: relative;
+  z-index: 1;
 }
 
-body {
-  margin: 0;
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Global Medical Motif Background */
+.medical-bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(219, 39, 119, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 88% 80%, rgba(244, 63, 94, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 50% 45%, rgba(244, 114, 182, 0.05) 0%, transparent 55%);
+}
+
+.medical-bg-pattern {
+  color: rgba(219, 39, 119, 0.085);
+}
+
+.medical-watermark {
+  position: absolute;
+  color: rgba(219, 39, 119, 0.06);
+  user-select: none;
+}
+
+.wm-top-left {
+  top: 72px;
+  left: -30px;
+  transform: rotate(-14deg);
+}
+
+.wm-bottom-right {
+  bottom: 40px;
+  right: -25px;
+  color: rgba(225, 29, 72, 0.065);
+  transform: rotate(10deg);
+}
+
+.wm-mid-right {
+  top: 38%;
+  right: 4%;
+  color: rgba(236, 72, 153, 0.055);
+  transform: rotate(-8deg);
+}
+
+.wm-bottom-left {
+  bottom: 14%;
+  left: 3%;
+  color: rgba(225, 29, 72, 0.055);
+  transform: rotate(18deg);
+}
+
 a {
   color: var(--primary);
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
 a:hover {
   color: var(--primary-hover);
 }
@@ -300,6 +311,12 @@ a:hover {
   background: var(--primary-light);
 }
 
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .user-pill {
   display: flex;
   align-items: center;
@@ -322,15 +339,85 @@ a:hover {
 
 /* Hero Section */
 .hero-section {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(253, 242, 248, 0.94) 0%, rgba(252, 231, 243, 0.9) 50%, rgba(255, 248, 251, 0.95) 100%);
   padding: 5rem 1.5rem;
   text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
   border-bottom: 1px solid var(--border);
 }
 
+.hero-medical-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-float-icon {
+  position: absolute;
+  color: rgba(219, 39, 119, 0.12);
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.hero-float-left {
+  top: 16%;
+  left: 6%;
+  transform: rotate(-15deg);
+}
+
+.hero-float-right {
+  bottom: 14%;
+  right: 6%;
+  color: rgba(225, 29, 72, 0.13);
+  transform: rotate(12deg);
+  animation-delay: -3.5s;
+}
+
+.hero-ecg-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 120px;
+  color: rgba(219, 39, 119, 0.18);
+}
+
+.ecg-path {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: ecgSweep 6s linear infinite;
+}
+
+@keyframes ecgSweep {
+  0% {
+    stroke-dashoffset: 1600;
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.45;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-6deg);
+  }
+}
+
 .hero-content {
+  position: relative;
+  z-index: 1;
   max-width: 800px;
   margin: 0 auto;
 }
@@ -418,40 +505,18 @@ a:hover {
 .stat-card {
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
 .stat-number {
   font-size: 1.85rem;
   font-weight: 700;
   color: var(--text-main);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
 .stat-label {
   font-size: 0.875rem;
   color: var(--text-muted);
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
 
 /* Sections */
 .section {
@@ -459,17 +524,12 @@ h2 {
   margin: 0 auto;
   padding: 4rem 1.5rem;
 }
-p {
-  margin: 0;
 
 .section-header {
   text-align: center;
   margin-bottom: 3rem;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
 .section-header-flex {
   display: flex;
   justify-content: space-between;
@@ -634,7 +694,7 @@ code,
   width: 56px;
   height: 56px;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--primary) 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #f472b6 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -721,6 +781,28 @@ code,
 .doctor-clinic-address {
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+/* Doctor Listing Page */
+.doctor-listing-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  margin-top: 0.35rem;
 }
 
 /* Auth Cards */
@@ -845,7 +927,7 @@ code,
 .form-group textarea:focus {
   outline: none;
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.16);
 }
 
 .input-with-icon {
@@ -941,7 +1023,7 @@ code,
   font-weight: 500;
 }
 .alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
-.alert-info { background: var(--info-bg); color: var(--info); border: 1px solid #bae6fd; }
+.alert-info { background: var(--info-bg); color: var(--info); border: 1px solid #fbcfe8; }
 .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
 
 /* Doctor Detail Page */
@@ -953,8 +1035,6 @@ code,
 
 .btn-back {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
   align-items: center;
   gap: 0.5rem;
   background: transparent;
@@ -967,11 +1047,6 @@ code,
 }
 .btn-back:hover { color: var(--primary); }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 .doctor-detail-grid {
   display: grid;
   grid-template-columns: 1fr 420px;
@@ -998,7 +1073,7 @@ code {
   width: 80px;
   height: 80px;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--primary) 0%, #38bdf8 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, #f472b6 100%);
   color: #fff;
   display: flex;
   align-items: center;
@@ -1120,8 +1195,8 @@ code {
   padding: 0.5rem 0.25rem;
   font-size: 0.85rem;
   font-weight: 600;
-  border: 1px solid #bae6fd;
-  background: #f0f9ff;
+  border: 1px solid #fbcfe8;
+  background: #fdf2f8;
   color: var(--primary);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -1138,7 +1213,7 @@ code {
   background: var(--primary);
   color: #fff;
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.4);
+  box-shadow: 0 0 0 2px rgba(219, 39, 119, 0.35);
 }
 
 .slot-pill.unavailable {
@@ -1194,6 +1269,19 @@ code {
   font-size: 0.9rem;
 }
 
+.slots-loading,
+.no-slots-alert {
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 /* Dashboard Pages */
 .dashboard-page {
   max-width: 1240px;
@@ -1242,7 +1330,7 @@ code {
   align-items: center;
   justify-content: center;
 }
-.bg-blue { background: #e0f2fe; color: #0284c7; }
+.bg-blue { background: #fce7f3; color: #db2777; }
 .bg-green { background: #dcfce7; color: #16a34a; }
 .bg-yellow { background: #fef3c7; color: #d97706; }
 .bg-red { background: #fee2e2; color: #dc2626; }
@@ -1341,9 +1429,37 @@ code {
 }
 .status-pending { background: #fef3c7; color: #b45309; }
 .status-confirmed { background: #dcfce7; color: #15803d; }
-.status-completed { background: #e0f2fe; color: #0369a1; }
+.status-completed { background: #fce7f3; color: #be185d; }
 .status-cancelled { background: #fee2e2; color: #b91c1c; }
 .status-rejected { background: #f1f5f9; color: #64748b; }
+
+.badge-approved {
+  display: inline-block;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.specialty-pill {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+}
+
+.status-select {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  background: #fff;
+}
 
 .doctor-prescription {
   margin-top: 0.35rem;
@@ -1492,8 +1608,8 @@ code {
 
 /* Footer */
 .footer {
-  background: #0f172a;
-  color: #94a3b8;
+  background: #231120;
+  color: #cbb8c8;
   padding: 4rem 1.5rem 2rem 1.5rem;
   margin-top: 4rem;
 }
@@ -1505,7 +1621,7 @@ code {
   grid-template-columns: 2fr 1fr 1fr 1.5fr;
   gap: 3rem;
   padding-bottom: 3rem;
-  border-bottom: 1px solid #1e293b;
+  border-bottom: 1px solid #3c2038;
 }
 
 .footer-col h4 {
@@ -1522,7 +1638,7 @@ code {
 }
 
 .footer-links a, .footer-links li {
-  color: #94a3b8;
+  color: #cbb8c8;
   font-size: 0.9rem;
 }
 .footer-links a:hover { color: #fff; }
@@ -1555,7 +1671,7 @@ code {
 .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #e0f2fe;
+  border: 3px solid #fce7f3;
   border-top: 3px solid var(--primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -1563,6 +1679,10 @@ code {
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
 }
 
 .empty-state {
@@ -1585,6 +1705,10 @@ code {
   }
   .hero-title {
     font-size: 2.25rem;
+  }
+  .hero-float-icon {
+    opacity: 0.55;
+    transform: scale(0.7);
   }
 }
 

@@ -10,14 +10,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-0hk$9k0&c=&cj$!3s%8wo%#(0ba&zupnw0bp7dfm1*8-69%ny('
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-0hk$9k0&c=&cj$!3s%8wo%#(0ba&zupnw0bp7dfm1*8-69%ny(')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
 ALLOWED_HOSTS = ['*']
 
 
@@ -35,10 +32,6 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
     'corsheaders',
-    'accounts',
-    'doctors',
-    'patients',
-    'appointment',
     # Custom project apps
     'accounts.apps.AccountsConfig',
     'doctors.apps.DoctorsConfig',
@@ -78,13 +71,6 @@ TEMPLATES = [
 WSGI_APPLICATION = 'doctorAppointment.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
 # Database configuration
 # Can be configured for MySQL via environment variables; defaults to SQLite for immediate local usability.
 DB_ENGINE = os.environ.get('DB_ENGINE', 'sqlite')
@@ -103,7 +89,6 @@ if DB_ENGINE == 'mysql' or os.environ.get('DB_NAME'):
             }
         }
     }
-}
 else:
     DATABASES = {
         'default': {
@@ -142,8 +127,6 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 20,
 }
 
 # Simple JWT Configuration

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
-import { Search, Calendar, ShieldCheck, Clock, Award, Stethoscope, ChevronRight, UserCheck } from 'lucide-react';
+import { Search, Calendar, ShieldCheck, Clock, Award, Stethoscope, ChevronRight, UserCheck, HeartPulse } from 'lucide-react';
 
 export default function HomePage() {
   const [specializations, setSpecializations] = useState([]);
@@ -17,8 +17,10 @@ export default function HomePage() {
           api.get('/doctors/specializations/'),
           api.get('/doctors/'),
         ]);
-        setSpecializations(specsRes.data);
-        setFeaturedDoctors(docsRes.data.slice(0, 4));
+        const specsList = Array.isArray(specsRes.data) ? specsRes.data : (specsRes.data?.results || []);
+        const docsList = Array.isArray(docsRes.data) ? docsRes.data : (docsRes.data?.results || []);
+        setSpecializations(specsList);
+        setFeaturedDoctors(docsList.slice(0, 4));
       } catch (err) {
         console.error("Failed to fetch home page data", err);
       } finally {
@@ -37,6 +39,29 @@ export default function HomePage() {
     <div className="home-page">
       {/* Hero Section */}
       <section className="hero-section">
+        <div className="hero-medical-decor" aria-hidden="true">
+          <div className="hero-float-icon hero-float-left">
+            <Stethoscope size={140} strokeWidth={1.25} />
+          </div>
+          <div className="hero-float-icon hero-float-right">
+            <HeartPulse size={150} strokeWidth={1.25} />
+          </div>
+          <svg
+            className="hero-ecg-line"
+            viewBox="0 0 1200 140"
+            preserveAspectRatio="none"
+          >
+            <path
+              className="ecg-path"
+              d="M0 78 L260 78 L285 78 L300 45 L318 112 L338 18 L358 122 L376 62 L392 78 L620 78 L645 78 L660 48 L678 108 L698 22 L718 118 L736 64 L752 78 L980 78 L1005 78 L1020 50 L1038 106 L1056 26 L1074 114 L1092 66 L1106 78 L1200 78"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
         <div className="hero-content">
           <div className="hero-badge">
             <ShieldCheck size={16} /> Certified Healthcare Specialists
