@@ -1,26 +1,64 @@
-# MediCare - Doctor Appointment Booking System
+# MediCare — Doctor Appointment Booking System
 
-Full-stack medical appointment management system built with **Django REST Framework**, **MySQL / SQLite**, and **React (Vite)**.
-
----
-
-## 🚀 Features
-
-- **Role-Based Access Control (RBAC)**:
-  - **Patient**: Find doctors, view real-time available slots, book appointments, cancel visits, manage medical profile.
-  - **Doctor**: View upcoming and pending appointments, accept/reject bookings, mark completed with prescription/notes, manage weekly consultation schedule.
-  - **Admin**: Full administrative dashboard with user overview, doctor credentials, and appointment controls.
-- **Dynamic Slot Generation**:
-  - Automatically calculates 30-minute booking slots based on doctor's weekly consultation hours.
-  - Real-time conflict prevention: prevents overlapping active bookings on the same doctor/date/time.
-- **JWT Authentication**:
-  - Secure JSON Web Tokens with access & refresh token rotation and blacklist logout.
-- **Modern Responsive UI**:
-  - Clean healthcare-themed design, interactive calendar, slot pills, status badges, and 1-click demo logins.
+A full-stack medical appointment booking and clinic management platform built with **React (Vite)**, **Django**, **Django REST Framework (JWT)**, and **MySQL / SQLite**.
 
 ---
 
-## 🔑 Demo Credentials
+## Features
+
+- **Role-Based Access Control (RBAC)**
+  - **Patient**: Register, log in, search/filter doctors by specialization, view real-time available slots, book or cancel appointments, and update personal/medical profile details.
+  - **Doctor**: Register with credentials, manage weekly consultation hours and slot durations, accept/reject booking requests, and mark appointments completed with clinical notes/prescriptions.
+  - **Admin**: Access the administration dashboard with platform metrics, user directory, doctor directory, and appointment status overrides.
+- **Dynamic Slot Generation & Conflict Prevention**
+  - Computes bookable consultation time slots from each doctor's active weekly `Availability` schedule (`GET /api/doctors/<id>/slots/?date=YYYY-MM-DD`).
+  - Prevents past-time bookings and enforces a database-level unique constraint (`unique_active_doctor_appointment_slot`) against duplicate active bookings.
+- **JWT Authentication**
+  - Login with either username or email (`djangorestframework-simplejwt`), automatic Axios access-token refresh on `401`, and refresh-token blacklisting on logout.
+- **MediCare Rose-Pink UI**
+  - Responsive healthcare-themed interface featuring a rose-pink color palette, subtle stethoscope/heartbeat/medical-cross background motifs, an animated ECG pulse hero section, custom MediCare tab title & SVG favicon, and 1-click demo logins.
+
+---
+
+## Tech Stack
+
+- **Frontend**: React 19, Vite 8, React Router 7, Axios, Lucide React
+- **Backend**: Python 3.12, Django 6, Django REST Framework, Simple JWT, `django-cors-headers`, Pillow
+- **Database**: SQLite (default out-of-the-box) or MySQL via `PyMySQL`
+
+---
+
+## Project Structure
+
+```text
+DoctorAppointment/
+├── backend/
+│   ├── .venv/
+│   └── doctorAppointment/
+│       ├── accounts/          # Custom User model, JWT auth, permissions, seed_data command
+│       ├── doctors/           # Specialization, DoctorProfile, Availability, slot computation
+│       ├── patients/          # PatientProfile endpoints
+│       ├── appointments/      # Booking, status workflow, conflict prevention
+│       ├── doctorAppointment/ # Project settings & root URLs
+│       ├── .env.example       # Sample MySQL & Django environment variables
+│       └── manage.py
+├── frontend/
+│   └── DoctorAppointment/
+│       ├── public/favicon.svg # MediCare rose-pink heartbeat favicon
+│       ├── index.html         # MediCare tab title
+│       └── src/
+│           ├── api/           # Axios instance with JWT interceptors
+│           ├── components/    # Navbar, Footer, ProtectedRoute, MedicalBackground
+│           ├── context/       # AuthContext (login, register, logout, refreshUser)
+│           └── pages/         # Home, Login, Register, Doctors, DoctorDetail, Dashboards, Profile
+└── README.md
+```
+
+---
+
+## Demo Credentials (Pre-Seeded)
+
+Run `seed_data` (included below) to populate specializations and demo accounts:
 
 | Role | Username | Password | Email |
 | :--- | :--- | :--- | :--- |
@@ -28,48 +66,84 @@ Full-stack medical appointment management system built with **Django REST Framew
 | **Doctor** | `dr_sarah` | `Doctor@123` | `sarah.jenkins@medicare.com` |
 | **Patient** | `john_doe` | `Patient@123` | `john.doe@example.com` |
 
+Additional seeded doctors (`Doctor@123`): `dr_raj` (Dermatology), `dr_emily` (Pediatrics), and `dr_marcus` (General Medicine).
+
 ---
 
-## 🛠️ How to Run the Project
+## Setup & Running Locally
 
 ### 1. Backend (Django)
 
-In a terminal, navigate to the backend folder:
-```powershell
-cd backend
-.venv\Scripts\activate
-cd doctorAppointment
-python manage.py runserver
-```
-Backend API will be running at `http://127.0.0.1:8000/`.
+From the repository root:
 
-> **Note on MySQL**: The system works out-of-the-box with SQLite. To connect to your MySQL database, copy `.env.example` to `.env` in `backend/doctorAppointment/` and set your `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+```powershell
+cd backend\doctorAppointment
+..\.venv\Scripts\python.exe manage.py migrate
+..\.venv\Scripts\python.exe manage.py seed_data
+..\.venv\Scripts\python.exe manage.py runserver
+```
+
+- Backend API runs at `http://127.0.0.1:8000/`
+- Django Admin runs at `http://127.0.0.1:8000/admin/`
+
+> **Using MySQL instead of SQLite**: Copy `backend/doctorAppointment/.env.example` to `.env` (or export environment variables `DB_ENGINE=mysql`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`), then run `migrate` and `seed_data`.
 
 ### 2. Frontend (React + Vite)
 
-In another terminal, navigate to the frontend folder:
+In a separate terminal from the repository root:
+
 ```powershell
 cd frontend\DoctorAppointment
+npm install
 npm run dev
 ```
-Frontend will be running at `http://localhost:5173/`.
+
+- Frontend runs at `http://localhost:5173/`
+
+*(Note: On Windows PowerShell with restricted script execution policies, run `cmd /c "npm run dev"` or `npm.cmd run dev`.)*
 
 ---
 
-## 📡 Key API Endpoints
+## API Endpoints
 
-- **Auth**:
-  - `POST /api/accounts/register/` - Register as Patient or Doctor
-  - `POST /api/accounts/login/` - JWT Login (Username or Email)
-  - `POST /api/accounts/token/refresh/` - Refresh Access Token
-  - `GET /api/accounts/me/` - Current user profile
-  - `POST /api/accounts/logout/` - Invalidate refresh token
-- **Doctors**:
-  - `GET /api/doctors/` - Search & filter doctors
-  - `GET /api/doctors/<id>/` - Doctor profile details
-  - `GET /api/doctors/<id>/slots/?date=YYYY-MM-DD` - Available 30-min time slots
-  - `GET / POST /api/doctors/availability/` - Doctor weekly hours
-- **Appointments**:
-  - `GET /api/appointments/` - List user-specific appointments
-  - `POST /api/appointments/` - Book appointment
-  - `PATCH /api/appointments/<id>/status/` - Cancel, Accept, Reject, Complete
+### Accounts (`/api/accounts/`)
+- `POST /api/accounts/register/` — Register a Patient or Doctor account
+- `POST /api/accounts/login/` — Obtain JWT access & refresh tokens (username or email)
+- `POST /api/accounts/token/refresh/` — Refresh access token
+- `GET /api/accounts/me/` — Retrieve authenticated user & role profile
+- `POST /api/accounts/logout/` — Blacklist refresh token
+- `GET /api/accounts/users/` — List all users (Admin only)
+
+### Doctors & Availability (`/api/doctors/`)
+- `GET /api/doctors/` — List/search/filter approved doctors (`?search=...&specialization=...`)
+- `GET /api/doctors/<id>/` — Retrieve a doctor's profile and weekly schedule
+- `GET /api/doctors/<doctor_id>/slots/?date=YYYY-MM-DD` — Fetch available & booked slots for a date
+- `GET / PUT /api/doctors/profile/me/` — View or update authenticated doctor profile
+- `GET / POST /api/doctors/availability/` — View or create weekly availability (Doctor only)
+- `DELETE /api/doctors/availability/<id>/` — Remove an availability window (Doctor only)
+- `GET / POST /api/doctors/specializations/` — List specializations (public) or create one (Admin only)
+
+### Patients (`/api/patients/`)
+- `GET / PUT /api/patients/profile/me/` — View or update authenticated patient profile
+- `GET /api/patients/<id>/` — View patient profile (Doctor or Admin only)
+
+### Appointments (`/api/appointments/`)
+- `GET /api/appointments/` — List appointments scoped by user role (`?status=...&date=...`)
+- `POST /api/appointments/` — Book an appointment (Patient / Admin)
+- `GET /api/appointments/<id>/` — View appointment details
+- `PATCH /api/appointments/<id>/status/` — Update status (`CANCELLED` by Patient; `CONFIRMED`, `REJECTED`, `COMPLETED`, `CANCELLED` + `doctor_notes` by Doctor/Admin)
+
+---
+
+## Testing & Production Build
+
+### Backend Tests
+```powershell
+backend\.venv\Scripts\python.exe backend\doctorAppointment\manage.py test accounts doctors appointments
+```
+
+### Frontend Production Build
+```powershell
+cd frontend\DoctorAppointment
+npm run build
+```
